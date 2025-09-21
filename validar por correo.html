@@ -1,0 +1,1758 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alibaba - B2B Marketplace</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Reset y estilos base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #FF6A00;
+            --secondary: #0052CC;
+            --dark: #333;
+            --light: #f8f8f8;
+            --gray: #666;
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            overflow-x: hidden;
+        }
+        
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        ul {
+            list-style: none;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Header */
+        header {
+            background-color: #fff;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: var(--transition);
+        }
+        
+        header.scrolled {
+            padding: 5px 0;
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+        }
+        
+        .top-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .logo span {
+            color: var(--secondary);
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 25px;
+        }
+        
+        .nav-links a {
+            font-size: 15px;
+            color: var(--gray);
+            transition: var(--transition);
+            font-weight: 500;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        /* Selector de idioma */
+        .language-selector {
+            position: relative;
+            cursor: pointer;
+        }
+        
+        .language-current {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            padding: 5px 10px;
+            border-radius: 4px;
+            transition: var(--transition);
+        }
+        
+        .language-current:hover {
+            background: #f5f5f5;
+        }
+        
+        .language-options {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            width: 150px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: var(--transition);
+            z-index: 100;
+        }
+        
+        .language-selector:hover .language-options {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        
+        .language-option {
+            padding: 10px 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: var(--transition);
+        }
+        
+        .language-option:hover {
+            background: #f9f9f9;
+        }
+        
+        .language-option.active {
+            color: var(--primary);
+            font-weight: 500;
+        }
+        
+        .auth-links {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .auth-links a {
+            font-size: 14px;
+            color: var(--gray);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+        
+        .auth-links a.join {
+            color: var(--primary);
+            font-weight: bold;
+        }
+        
+        .auth-links a:hover {
+            color: var(--primary);
+        }
+        
+        /* Main header */
+        .main-header {
+            display: flex;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .categories-dropdown {
+            position: relative;
+            margin-right: 20px;
+        }
+        
+        .categories-btn {
+            background-color: var(--primary);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition);
+        }
+        
+        .categories-btn:hover {
+            background-color: #e05a00;
+        }
+        
+        /* Menú de categorías */
+        .categories-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: white;
+            width: 220px;
+            border-radius: 8px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.15);
+            padding: 15px 0;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: var(--transition);
+            z-index: 100;
+        }
+        
+        .categories-dropdown:hover .categories-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        
+        .category-menu-item {
+            padding: 10px 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: var(--transition);
+        }
+        
+        .category-menu-item:hover {
+            background: #f9f9f9;
+            color: var(--primary);
+        }
+        
+        .category-menu-item i {
+            width: 20px;
+            text-align: center;
+        }
+        
+        /* Barra de búsqueda minimalista */
+        .search-bar {
+            flex: 1;
+            display: flex;
+            height: 46px;
+            position: relative;
+            background: white;
+            border-radius: 30px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        
+        .search-bar input {
+            flex: 1;
+            border: none;
+            padding: 0 20px;
+            outline: none;
+            font-size: 16px;
+            background: transparent;
+        }
+        
+        .search-bar input::placeholder {
+            color: #999;
+        }
+        
+        .search-bar button {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 0 20px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .search-bar button:hover {
+            background-color: #e05a00;
+        }
+        
+        .search-suggestions {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: white;
+            border-radius: 0 0 8px 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            padding: 10px 0;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: var(--transition);
+            z-index: 99;
+        }
+        
+        .search-bar:focus-within .search-suggestions {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        
+        .suggestion-item {
+            padding: 8px 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+        
+        .suggestion-item:hover {
+            background: #f9f9f9;
+            color: var(--primary);
+        }
+        
+        .header-actions {
+            display: flex;
+            gap: 20px;
+            margin-left: 20px;
+        }
+        
+        .action-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 12px;
+            color: var(--gray);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .action-item i {
+            font-size: 20px;
+            margin-bottom: 4px;
+        }
+        
+        .action-item:hover {
+            color: var(--primary);
+        }
+        
+        /* Modal de inicio de sesión */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+        }
+        
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .login-modal {
+            background: white;
+            border-radius: 12px;
+            width: 100%;
+            max-width: 450px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+            transform: translateY(50px);
+            transition: var(--transition);
+        }
+        
+        .modal-overlay.active .login-modal {
+            transform: translateY(0);
+        }
+        
+        .modal-header {
+            padding: 25px 30px 10px;
+            text-align: center;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .modal-header h2 {
+            font-size: 24px;
+            color: var(--dark);
+            margin-bottom: 15px;
+        }
+        
+        .modal-tabs {
+            display: flex;
+            margin-bottom: -1px;
+        }
+        
+        .modal-tab {
+            flex: 1;
+            padding: 15px;
+            text-align: center;
+            font-weight: 500;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            transition: var(--transition);
+        }
+        
+        .modal-tab.active {
+            color: var(--primary);
+            border-bottom: 2px solid var(--primary);
+        }
+        
+        .modal-body {
+            padding: 25px 30px;
+        }
+        
+        .social-login {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+        
+        .social-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            background: white;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .social-btn:hover {
+            background: #f9f9f9;
+            transform: translateY(-2px);
+        }
+        
+        .social-btn.google {
+            color: #DB4437;
+        }
+        
+        .social-btn.apple {
+            color: #000;
+        }
+        
+        .social-btn.linkedin {
+            color: #0077B5;
+        }
+        
+        .divider {
+            text-align: center;
+            position: relative;
+            margin: 20px 0;
+        }
+        
+        .divider:before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: #eee;
+        }
+        
+        .divider span {
+            background: white;
+            position: relative;
+            padding: 0 15px;
+            color: var(--gray);
+            font-size: 14px;
+        }
+        
+        .login-form .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .login-form label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--dark);
+        }
+        
+        .login-form input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 16px;
+            transition: var(--transition);
+        }
+        
+        .login-form input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(255, 106, 0, 0.2);
+            outline: none;
+        }
+        
+        .form-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+        
+        .remember-me {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .forgot-password {
+            color: var(--primary);
+            font-weight: 500;
+        }
+        
+        .login-btn {
+            width: 100%;
+            padding: 14px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .login-btn:hover {
+            background: #e05a00;
+            transform: translateY(-2px);
+        }
+        
+        .modal-footer {
+            padding: 20px 30px;
+            text-align: center;
+            background: #f9f9f9;
+            font-size: 14px;
+        }
+        
+        .modal-footer a {
+            color: var(--primary);
+            font-weight: 500;
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: #f1f1f1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .close-modal:hover {
+            background: #e5e5e5;
+            transform: rotate(90deg);
+        }
+        
+        /* Carrusel de Banner */
+        .slideshow {
+            margin: 120px 0 40px;
+            position: relative;
+            height: 500px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .slide {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+        }
+        
+        .slide.active {
+            opacity: 1;
+        }
+        
+        .slide-content {
+            background: rgba(0, 0, 0, 0.6);
+            padding: 30px 40px;
+            border-radius: 12px;
+            max-width: 700px;
+            backdrop-filter: blur(5px);
+            opacity: 0;
+            transform: translateY(50px);
+            transition: var(--transition);
+        }
+        
+        .slide.active .slide-content {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .slide h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.3);
+        }
+        
+        .slide p {
+            font-size: 22px;
+            margin-bottom: 30px;
+        }
+        
+        .banner-btn {
+            background: var(--primary);
+            color: white;
+            padding: 14px 30px;
+            border-radius: 30px;
+            font-weight: bold;
+            font-size: 18px;
+            display: inline-block;
+            transition: var(--transition);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .banner-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+            background: #e05a00;
+        }
+        
+        .slide-controls {
+            position: absolute;
+            bottom: 20px;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            z-index: 10;
+        }
+        
+        .slide-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .slide-dot.active {
+            background: white;
+            transform: scale(1.3);
+        }
+        
+        .slide-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.2);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            z-index: 10;
+            backdrop-filter: blur(5px);
+        }
+        
+        .slide-nav:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+        
+        .slide-nav.prev {
+            left: 20px;
+        }
+        
+        .slide-nav.next {
+            right: 20px;
+        }
+        
+        .slide-nav i {
+            font-size: 24px;
+            color: white;
+        }
+        
+        /* Categorías */
+        .categories-section {
+            margin: 80px 0;
+        }
+        
+        .section-title {
+            font-size: 32px;
+            margin-bottom: 40px;
+            color: var(--dark);
+            text-align: center;
+            position: relative;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: var(--transition);
+        }
+        
+        .section-title.animate {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: var(--primary);
+            margin: 15px auto;
+            border-radius: 2px;
+        }
+        
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 25px;
+        }
+        
+        .category-card {
+            background-color: white;
+            border-radius: 12px;
+            padding: 25px 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: var(--transition);
+            opacity: 0;
+            transform: translateY(40px);
+        }
+        
+        .category-card.animate {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .category-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 25px rgba(0, 0, 0, 0.12);
+        }
+        
+        .category-icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+            color: var(--primary);
+            transition: var(--transition);
+        }
+        
+        .category-card:hover .category-icon {
+            transform: scale(1.2);
+        }
+        
+        .category-card h3 {
+            font-size: 18px;
+            font-weight: 600;
+        }
+        
+        /* Productos */
+        .products-section {
+            margin: 80px 0;
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+            gap: 25px;
+        }
+        
+        .product-card {
+            background-color: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            transition: var(--transition);
+            opacity: 0;
+            transform: translateY(40px);
+        }
+        
+        .product-card.animate {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px) rotate(2deg);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .product-image {
+            height: 220px;
+            background: linear-gradient(45deg, #f1f1f1, #e1e1e1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .product-image:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.1));
+            z-index: 1;
+        }
+        
+        .product-image i {
+            font-size: 60px;
+            color: #bbb;
+            z-index: 2;
+        }
+        
+        .product-info {
+            padding: 20px;
+        }
+        
+        .product-title {
+            font-size: 17px;
+            margin-bottom: 12px;
+            color: var(--dark);
+            font-weight: 600;
+            transition: var(--transition);
+        }
+        
+        .product-card:hover .product-title {
+            color: var(--primary);
+        }
+        
+        .product-price {
+            font-size: 20px;
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+        
+        .product-supplier {
+            font-size: 14px;
+            color: var(--gray);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        /* Footer */
+        footer {
+            background: linear-gradient(to bottom, #2c2c2c, #1a1a1a);
+            color: white;
+            padding: 60px 0 20px;
+            margin-top: 100px;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            font-size: 18px;
+            margin-bottom: 20px;
+            color: white;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-column h3:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background: var(--primary);
+        }
+        
+        .footer-column ul {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .footer-column a {
+            color: #ccc;
+            font-size: 15px;
+            transition: var(--transition);
+        }
+        
+        .footer-column a:hover {
+            color: white;
+            padding-left: 5px;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #444;
+            color: #999;
+            font-size: 14px;
+        }
+        
+        /* Efectos de scroll */
+        .reveal {
+            opacity: 0;
+            transform: translateY(60px);
+            transition: var(--transition);
+        }
+        
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .delay-1 { transition-delay: 0.1s; }
+        .delay-2 { transition-delay: 0.2s; }
+        .delay-3 { transition-delay: 0.3s; }
+        .delay-4 { transition-delay: 0.4s; }
+        
+        /* Responsive */
+        @media (max-width: 992px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .main-header {
+                flex-wrap: wrap;
+            }
+            
+            .categories-dropdown {
+                order: 1;
+                width: 100%;
+                margin: 10px 0;
+            }
+            
+            .search-bar {
+                order: 3;
+                width: 100%;
+                margin-top: 10px;
+            }
+            
+            .header-actions {
+                order: 2;
+                margin-left: auto;
+            }
+            
+            .slide h1 {
+                font-size: 36px;
+            }
+            
+            .slide p {
+                font-size: 18px;
+            }
+            
+            .slideshow {
+                height: 400px;
+            }
+            
+            .header-right {
+                gap: 10px;
+            }
+            
+            .language-current span {
+                display: none;
+            }
+            
+            .login-modal {
+                width: 90%;
+                max-width: 400px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .logo {
+                font-size: 22px;
+            }
+            
+            .auth-links {
+                flex-direction: column;
+                gap: 5px;
+            }
+            
+            .header-actions {
+                gap: 10px;
+            }
+            
+            .action-item span {
+                display: none;
+            }
+            
+            .slideshow {
+                height: 350px;
+            }
+            
+            .slide h1 {
+                font-size: 28px;
+            }
+            
+            .slide-content {
+                padding: 20px;
+                margin: 0 15px;
+            }
+            
+            .slide-nav {
+                width: 40px;
+                height: 40px;
+            }
+            
+            .slide-nav i {
+                font-size: 18px;
+            }
+            
+            .categories-grid,
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .modal-body {
+                padding: 20px;
+            }
+            
+            .modal-header {
+                padding: 20px 20px 10px;
+            }
+            
+            .modal-footer {
+                padding: 15px 20px;
+            }
+            
+            .form-options {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header id="main-header">
+        <div class="container">
+            <div class="top-header">
+                <div class="logo">
+                    <i class="fas fa-shopping-basket"></i>
+                    Ali<span>baba</span>
+                </div>
+                <nav class="nav-links">
+                    <a href="#">Ready to Ship</a>
+                    <a href="#">Trade Shows</a>
+                    <a href="#">Services</a>
+                    <a href="#">Help</a>
+                </nav>
+                <div class="header-right">
+                    <!-- Selector de idioma -->
+                    <div class="language-selector">
+                        <div class="language-current">
+                            <i class="fas fa-globe"></i>
+                            <span>ES</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="language-options">
+                            <div class="language-option active">
+                                <i class="fas fa-check"></i>
+                                <span>Español</span>
+                            </div>
+                            <div class="language-option">
+                                <i class="flag-icon"></i>
+                                <span>English</span>
+                            </div>
+                            <div class="language-option">
+                                <i class="flag-icon"></i>
+                                <span>中文</span>
+                            </div>
+                            <div class="language-option">
+                                <i class="flag-icon"></i>
+                                <span>Português</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="auth-links">
+                        <a class="join">Join Free</a>
+                        <a class="sign-in-btn">Sign In</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="main-header">
+                <div class="categories-dropdown">
+                    <div class="categories-btn">
+                        <i class="fas fa-bars"></i>
+                        <span>All Categories</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <!-- Menú de categorías -->
+                    <div class="categories-menu">
+                        <div class="category-menu-item" data-category="electronics">
+                            <i class="fas fa-mobile-alt"></i>
+                            <span>Electronics</span>
+                        </div>
+                        <div class="category-menu-item" data-category="apparel">
+                            <i class="fas fa-tshirt"></i>
+                            <span>Apparel</span>
+                        </div>
+                        <div class="category-menu-item" data-category="tools">
+                            <i class="fas fa-tools"></i>
+                            <span>Tools</span>
+                        </div>
+                        <div class="category-menu-item" data-category="home">
+                            <i class="fas fa-home"></i>
+                            <span>Home & Garden</span>
+                        </div>
+                        <div class="category-menu-item" data-category="beauty">
+                            <i class="fas fa-palette"></i>
+                            <span>Beauty</span>
+                        </div>
+                        <div class="category-menu-item" data-category="toys">
+                            <i class="fas fa-gamepad"></i>
+                            <span>Toys</span>
+                        </div>
+                        <div class="category-menu-item" data-category="shoes">
+                            <i class="fas fa-shoe-prints"></i>
+                            <span>Shoes</span>
+                        </div>
+                        <div class="category-menu-item" data-category="furniture">
+                            <i class="fas fa-couch"></i>
+                            <span>Furniture</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Barra de búsqueda minimalista -->
+                <div class="search-bar">
+                    <input type="text" id="search-input" placeholder="Search for products, suppliers, categories...">
+                    <button id="search-btn">
+                        <i class="fas fa-search"></i>
+                    </button>
+                    <div class="search-suggestions">
+                        <div class="suggestion-item">
+                            <i class="fas fa-search"></i>
+                            <span>Mobile phones</span>
+                        </div>
+                        <div class="suggestion-item">
+                            <i class="fas fa-search"></i>
+                            <span>Laptops</span>
+                        </div>
+                        <div class="suggestion-item">
+                            <i class="fas fa-search"></i>
+                            <span>Headphones</span>
+                        </div>
+                        <div class="suggestion-item">
+                            <i class="fas fa-search"></i>
+                            <span>Smart watches</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="header-actions">
+                    <div class="action-item">
+                        <i class="fas fa-box"></i>
+                        <span>Shipments</span>
+                    </div>
+                    <div class="action-item">
+                        <i class="fas fa-comment-dots"></i>
+                        <span>Messages</span>
+                    </div>
+                    <div class="action-item">
+                        <i class="fas fa-user"></i>
+                        <span>Account</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Modal de inicio de sesión -->
+    <div class="modal-overlay" id="login-modal">
+        <div class="login-modal">
+            <div class="close-modal">
+                <i class="fas fa-times"></i>
+            </div>
+            <div class="modal-header">
+                <h2>Welcome to Alibaba</h2>
+                <div class="modal-tabs">
+                    <div class="modal-tab active" data-tab="login">Sign In</div>
+                    <div class="modal-tab" data-tab="register">Sign Up</div>
+                </div>
+            </div>
+            <div class="modal-body">
+                <div class="social-login">
+                    <button class="social-btn google">
+                        <i class="fab fa-google"></i>
+                        Continue with Google
+                    </button>
+                    <button class="social-btn apple">
+                        <i class="fab fa-apple"></i>
+                        Continue with Apple
+                    </button>
+                    <button class="social-btn linkedin">
+                        <i class="fab fa-linkedin"></i>
+                        Continue with LinkedIn
+                    </button>
+                </div>
+                
+                <div class="divider">
+                    <span>Or sign in with email</span>
+                </div>
+                
+                <form class="login-form">
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" placeholder="Your email address">
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" placeholder="Your password">
+                    </div>
+                    <div class="form-options">
+                        <label class="remember-me">
+                            <input type="checkbox"> Remember me
+                        </label>
+                        <a href="#" class="forgot-password">Forgot password?</a>
+                    </div>
+                    <button type="button" class="login-btn">Sign In</button>
+                </form>
+            </div>
+            <div class="modal-footer">
+                Don't have an account? <a href="#" class="switch-to-register">Sign Up</a>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Contenido principal -->
+    <main class="container">
+        <!-- Carrusel de Banner -->
+        <div class="slideshow">
+            <div class="slide active" style="background-image: url('https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1770&q=80');">
+                <div class="slide-content">
+                    <h1>Global B2B Marketplace</h1>
+                    <p>Connect with suppliers from around the world</p>
+                    <a href="#" class="banner-btn">Explore Now</a>
+                </div>
+            </div>
+            <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1560472355-536de3962603?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1770&q=80');">
+                <div class="slide-content">
+                    <h1>Quality Products</h1>
+                    <p>Find the best products at competitive prices</p>
+                    <a href="#" class="banner-btn">Discover Deals</a>
+                </div>
+            </div>
+            <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1600880292203-757bb62b4baf?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1770&q=80');">
+                <div class="slide-content">
+                    <h1>Trade Assurance</h1>
+                    <p>Protected transactions for peace of mind</p>
+                    <a href="#" class="banner-btn">Learn More</a>
+                </div>
+            </div>
+            
+            <div class="slide-nav prev">
+                <i class="fas fa-chevron-left"></i>
+            </div>
+            <div class="slide-nav next">
+                <i class="fas fa-chevron-right"></i>
+            </div>
+            
+            <div class="slide-controls">
+                <div class="slide-dot active"></div>
+                <div class="slide-dot"></div>
+                <div class="slide-dot"></div>
+            </div>
+        </div>
+        
+        <!-- Categorías -->
+        <section class="categories-section">
+            <h2 class="section-title reveal">Featured Categories</h2>
+            <div class="categories-grid">
+                <div class="category-card reveal delay-1">
+                    <div class="category-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3>Electronics</h3>
+                </div>
+                <div class="category-card reveal delay-2">
+                    <div class="category-icon">
+                        <i class="fas fa-tshirt"></i>
+                    </div>
+                    <h3>Apparel</h3>
+                </div>
+                <div class="category-card reveal delay-3">
+                    <div class="category-icon">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <h3>Tools</h3>
+                </div>
+                <div class="category-card reveal delay-4">
+                    <div class="category-icon">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <h3>Home & Garden</h3>
+                </div>
+                <div class="category-card reveal delay-1">
+                    <div class="category-icon">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <h3>Beauty</h3>
+                </div>
+                <div class="category-card reveal delay-2">
+                    <div class="category-icon">
+                        <i class="fas fa-gamepad"></i>
+                    </div>
+                    <h3>Toys</h3>
+                </div>
+                <div class="category-card reveal delay-3">
+                    <div class="category-icon">
+                        <i class="fas fa-shoe-prints"></i>
+                    </div>
+                    <h3>Shoes</h3>
+                </div>
+                <div class="category-card reveal delay-4">
+                    <div class="category-icon">
+                        <i class="fas fa-couch"></i>
+                    </div>
+                    <h3>Furniture</h3>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Productos -->
+        <section class="products-section">
+            <h2 class="section-title reveal">Recommended Products</h2>
+            <div class="products-grid">
+                <div class="product-card reveal delay-1">
+                    <div class="product-image">
+                        <i class="fas fa-headphones"></i>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Wireless Bluetooth Headphones</h3>
+                        <div class="product-price">$12.99 - $15.99</div>
+                        <div class="product-supplier">
+                            <i class="fas fa-industry"></i>
+                            Shenzhen Electronics Co.
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card reveal delay-2">
+                    <div class="product-image">
+                        <i class="fas fa-wine-bottle"></i>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Stainless Steel Water Bottle</h3>
+                        <div class="product-price">$8.50 - $10.00</div>
+                        <div class="product-supplier">
+                            <i class="fas fa-industry"></i>
+                            Guangzhou Houseware Ltd.
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card reveal delay-3">
+                    <div class="product-image">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">LED Strip Lights 5m</h3>
+                        <div class="product-price">$9.80 - $12.50</div>
+                        <div class="product-supplier">
+                            <i class="fas fa-industry"></i>
+                            HK Lighting Solutions
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card reveal delay-4">
+                    <div class="product-image">
+                        <i class="fas fa-running"></i>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Men's Running Shoes</h3>
+                        <div class="product-price">$18.00 - $25.00</div>
+                        <div class="product-supplier">
+                            <i class="fas fa-industry"></i>
+                            Fujian Footwear Factory
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Sección adicional -->
+        <section class="categories-section">
+            <h2 class="section-title reveal">Why Choose Alibaba?</h2>
+            <div class="categories-grid">
+                <div class="category-card reveal delay-1">
+                    <div class="category-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Trade Assurance</h3>
+                    <p>Protection for your orders</p>
+                </div>
+                <div class="category-card reveal delay-2">
+                    <div class="category-icon">
+                        <i class="fas fa-globe"></i>
+                    </div>
+                    <h3>Global Sourcing</h3>
+                    <p>Access to worldwide suppliers</p>
+                </div>
+                <div class="category-card reveal delay-3">
+                    <div class="category-icon">
+                        <i class="fas fa-shipping-fast"></i>
+                    </div>
+                    <h3>Fast Shipping</h3>
+                    <p>Get products quickly</p>
+                </div>
+                <div class="category-card reveal delay-4">
+                    <div class="category-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <h3>Verified Suppliers</h3>
+                    <p>Trusted business partners</p>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <h3>About Alibaba.com</h3>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Site Map</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Browse</h3>
+                    <ul>
+                        <li><a href="#">Suppliers by Region</a></li>
+                        <li><a href="#">Trending Products</a></li>
+                        <li><a href="#">Wholesale Opportunities</a></li>
+                        <li><a href="#">Request for Quotation</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Services</h3>
+                    <ul>
+                        <li><a href="#">Trade Assurance</a></li>
+                        <li><a href="#">Inspection Solutions</a></li>
+                        <li><a href="#">Logistics Services</a></li>
+                        <li><a href="#">Advertising Solutions</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Help</h3>
+                    <ul>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">Customer Service</a></li>
+                        <li><a href="#">Report Abuse</a></li>
+                        <li><a href="#">Submit a Dispute</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>© 2023 Alibaba.com. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Efecto typewriter para el placeholder de búsqueda
+        document.addEventListener('DOMContentLoaded', function() {
+            const searchInput = document.getElementById('search-input');
+            const phrases = [
+                "Search for electronics...",
+                "Search for clothing...", 
+                "Search for home goods...",
+                "Search for machinery...",
+                "Search for products, suppliers, categories..."
+            ];
+            let currentPhrase = 0;
+            let currentLetter = 0;
+            let isDeleting = false;
+            let typingSpeed = 100;
+            
+            function typeWriter() {
+                if (!searchInput) return;
+                
+                const currentText = phrases[currentPhrase].substring(0, currentLetter);
+                
+                searchInput.setAttribute('placeholder', currentText);
+                
+                if (!isDeleting && currentLetter < phrases[currentPhrase].length) {
+                    currentLetter++;
+                    setTimeout(typeWriter, typingSpeed);
+                } else if (isDeleting && currentLetter > 0) {
+                    currentLetter--;
+                    setTimeout(typeWriter, typingSpeed / 2);
+                } else {
+                    isDeleting = !isDeleting;
+                    if (!isDeleting) {
+                        currentPhrase = (currentPhrase + 1) % phrases.length;
+                    }
+                    setTimeout(typeWriter, typingSpeed);
+                }
+            }
+            
+            typeWriter();
+            
+            // Carrusel de imágenes
+            const slides = document.querySelectorAll('.slide');
+            const dots = document.querySelectorAll('.slide-dot');
+            const prevBtn = document.querySelector('.slide-nav.prev');
+            const nextBtn = document.querySelector('.slide-nav.next');
+            let currentSlide = 0;
+            let slideInterval;
+            
+            function goToSlide(n) {
+                slides[currentSlide].classList.remove('active');
+                dots[currentSlide].classList.remove('active');
+                
+                currentSlide = (n + slides.length) % slides.length;
+                
+                slides[currentSlide].classList.add('active');
+                dots[currentSlide].classList.add('active');
+            }
+            
+            function nextSlide() {
+                goToSlide(currentSlide + 1);
+            }
+            
+            function prevSlide() {
+                goToSlide(currentSlide - 1);
+            }
+            
+            function startSlideShow() {
+                slideInterval = setInterval(nextSlide, 5000);
+            }
+            
+            function stopSlideShow() {
+                clearInterval(slideInterval);
+            }
+            
+            nextBtn.addEventListener('click', function() {
+                stopSlideShow();
+                nextSlide();
+                startSlideShow();
+            });
+            
+            prevBtn.addEventListener('click', function() {
+                stopSlideShow();
+                prevSlide();
+                startSlideShow();
+            });
+            
+            dots.forEach((dot, index) => {
+                dot.addEventListener('click', function() {
+                    stopSlideShow();
+                    goToSlide(index);
+                    startSlideShow();
+                });
+            });
+            
+            const slideshow = document.querySelector('.slideshow');
+            slideshow.addEventListener('mouseenter', stopSlideShow);
+            slideshow.addEventListener('mouseleave', startSlideShow);
+            
+            startSlideShow();
+            
+            // Header que cambia al hacer scroll
+            const header = document.getElementById('main-header');
+            
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > 50) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+            });
+            
+            // Navegación por categorías
+            const categoryItems = document.querySelectorAll('.category-menu-item');
+            
+            categoryItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    const category = this.getAttribute('data-category');
+                    window.location.href = `https://www.alibaba.com/trade/search?&SearchText=${category}`;
+                });
+            });
+            
+            // Búsqueda
+            const searchBtn = document.getElementById('search-btn');
+            
+            searchBtn.addEventListener('click', function() {
+                performSearch();
+            });
+            
+            searchInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    performSearch();
+                }
+            });
+            
+            function performSearch() {
+                const searchTerm = searchInput.value.trim();
+                if (searchTerm !== '') {
+                    window.location.href = `https://www.alibaba.com/trade/search?SearchText=${encodeURIComponent(searchTerm)}`;
+                }
+            }
+            
+            // Modal de inicio de sesión
+            const modalOverlay = document.getElementById('login-modal');
+            const signInBtn = document.querySelector('.sign-in-btn');
+            const closeModalBtn = document.querySelector('.close-modal');
+            const modalTabs = document.querySelectorAll('.modal-tab');
+            const switchToRegister = document.querySelector('.switch-to-register');
+            
+            signInBtn.addEventListener('click', function() {
+                modalOverlay.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            });
+            
+            closeModalBtn.addEventListener('click', function() {
+                modalOverlay.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            });
+            
+            modalOverlay.addEventListener('click', function(e) {
+                if (e.target === modalOverlay) {
+                    modalOverlay.classList.remove('active');
+                    document.body.style.overflow = 'auto';
+                }
+            });
+            
+            // Cambio de pestañas en el modal
+            modalTabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    modalTabs.forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Aquí puedes agregar lógica para cambiar entre login y registro
+                    const tabName = this.getAttribute('data-tab');
+                    if (tabName === 'register') {
+                        document.querySelector('.login-btn').textContent = 'Sign Up';
+                        document.querySelector('.modal-footer').innerHTML = 'Already have an account? <a href="#" class="switch-to-login">Sign In</a>';
+                    } else {
+                        document.querySelector('.login-btn').textContent = 'Sign In';
+                        document.querySelector('.modal-footer').innerHTML = 'Don\'t have an account? <a href="#" class="switch-to-register">Sign Up</a>';
+                    }
+                });
+            });
+            
+            // Delegación de eventos para los enlaces de cambio en el footer del modal
+            document.addEventListener('click', function(e) {
+                if (e.target.classList.contains('switch-to-register')) {
+                    e.preventDefault();
+                    modalTabs.forEach(t => t.classList.remove('active'));
+                    document.querySelector('[data-tab="register"]').classList.add('active');
+                    document.querySelector('.login-btn').textContent = 'Sign Up';
+                    document.querySelector('.modal-footer').innerHTML = 'Already have an account? <a href="#" class="switch-to-login">Sign In</a>';
+                }
+                
+                if (e.target.classList.contains('switch-to-login')) {
+                    e.preventDefault();
+                    modalTabs.forEach(t => t.classList.remove('active'));
+                    document.querySelector('[data-tab="login"]').classList.add('active');
+                    document.querySelector('.login-btn').textContent = 'Sign In';
+                    document.querySelector('.modal-footer').innerHTML = 'Don\'t have an account? <a href="#" class="switch-to-register">Sign Up</a>';
+                }
+            });
+            
+            // Botones de redes sociales
+            const socialButtons = document.querySelectorAll('.social-btn');
+            
+            socialButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const provider = this.classList.contains('google') ? 'Google' : 
+                                    this.classList.contains('apple') ? 'Apple' : 'LinkedIn';
+                    alert(`Connecting with ${provider}...\n(Esta es una simulación. En una aplicación real, se conectaría con el servicio de autenticación correspondiente)`);
+                });
+            });
+            
+            // Revelar elementos al hacer scroll
+            const revealElements = document.querySelectorAll('.reveal');
+            
+            function checkReveal() {
+                const windowHeight = window.innerHeight;
+                const revealPoint = 150;
+                
+                revealElements.forEach(element => {
+                    const elementTop = element.getBoundingClientRect().top;
+                    
+                    if (elementTop < windowHeight - revealPoint) {
+                        element.classList.add('active');
+                    }
+                });
+            }
+            
+            window.addEventListener('scroll', checkReveal);
+            checkReveal();
+            
+            // Efectos hover en tarjetas de producto
+            const productCards = document.querySelectorAll('.product-card');
+            
+            productCards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-10px)';
+                    this.style.boxShadow = '0 15px 30px rgba(0, 0, 0, 0.15)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                    this.style.boxShadow = '0 8px 20px rgba(0, 0, 0, 0.08)';
+                });
+            });
+        });
+    </script>
+</body>
+</html>
